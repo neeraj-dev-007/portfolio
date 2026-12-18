@@ -1,8 +1,151 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300..800&family=JetBrains+Mono:wght@400;500&display=swap");
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  font-family: "Inter", sans-serif;
+@layer base {
+  :root {
+    color-scheme: dark;
+    --accent: 94 234 212; /* teal-300 */
+    --accent-2: 125 211 252; /* sky-300 */
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    @apply bg-ink-950 font-sans text-neutral-300 antialiased;
+    font-feature-settings: "cv11", "ss01", "ss03";
+  }
+
+  section[id] {
+    scroll-margin-top: 6rem;
+  }
+
+  ::selection {
+    background: rgb(var(--accent) / 0.3);
+    color: #fff;
+  }
+
+  :focus-visible {
+    outline: 2px solid rgb(var(--accent) / 0.8);
+    outline-offset: 3px;
+    border-radius: 0.75rem;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgb(255 255 255 / 0.08);
+    border-radius: 999px;
+    border: 3px solid transparent;
+    background-clip: padding-box;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background-color: rgb(255 255 255 / 0.16);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+    }
+  }
+}
+
+@layer components {
+  /* Frosted glass surface: tinted fill, hairline border, top-edge highlight. */
+  .glass {
+    @apply relative rounded-3xl border border-white/[0.08] bg-white/[0.035] backdrop-blur-2xl;
+    box-shadow:
+      inset 0 1px 0 0 rgb(255 255 255 / 0.06),
+      0 20px 50px -20px rgb(0 0 0 / 0.6);
+  }
+
+  .glass-strong {
+    @apply relative border border-white/10 bg-ink-900/60 backdrop-blur-2xl;
+    box-shadow:
+      inset 0 1px 0 0 rgb(255 255 255 / 0.07),
+      0 10px 40px -10px rgb(0 0 0 / 0.7);
+  }
+
+  /* Cursor-following glow. Position is set via --x / --y from JS. */
+  .spotlight::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    background: radial-gradient(
+      420px circle at var(--x, 50%) var(--y, 50%),
+      rgb(var(--accent) / 0.09),
+      transparent 45%
+    );
+  }
+  /* Border that lights up near the cursor. */
+  .spotlight::after {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    padding: 1px;
+    background: radial-gradient(
+      260px circle at var(--x, 50%) var(--y, 50%),
+      rgb(var(--accent) / 0.55),
+      transparent 60%
+    );
+    -webkit-mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+  }
+  .spotlight:hover::before,
+  .spotlight:hover::after {
+    opacity: 1;
+  }
+
+  .eyebrow {
+    @apply font-mono text-xs uppercase tracking-[0.2em] text-teal-300/90;
+  }
+
+  .text-gradient {
+    @apply bg-gradient-to-r from-white via-teal-100 to-sky-200 bg-clip-text text-transparent;
+  }
+
+  .text-gradient-accent {
+    @apply bg-gradient-to-r from-teal-300 via-cyan-300 to-sky-300 bg-clip-text text-transparent;
+  }
+
+  .chip {
+    @apply inline-flex items-center rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 text-xs text-white/70;
+  }
+
+  .btn-primary {
+    @apply relative inline-flex items-center gap-2 overflow-hidden rounded-full bg-teal-300 px-6 py-3 text-sm font-semibold text-ink-950 transition-all duration-300 hover:bg-teal-200 hover:shadow-[0_0_40px_-6px_rgb(94_234_212/0.7)];
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-6 py-3 text-sm font-medium text-white/90 backdrop-blur-md transition-all duration-300 hover:border-white/30 hover:bg-white/[0.08];
+  }
+
+  .icon-btn {
+    @apply inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-white/[0.04] text-white/70 transition-all duration-300 hover:border-teal-300/40 hover:bg-white/[0.08] hover:text-white;
+  }
 }
